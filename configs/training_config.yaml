@@ -1,0 +1,35 @@
+# End-to-end training and evaluation configuration.
+
+paths:
+  configs_dir: configs
+  data_config: configs/data_config.yaml
+  model_config: configs/model_config.yaml
+
+training:
+  checkpoint_dir: outputs/models
+  log_dir: outputs/logs
+  results_dir: outputs/results
+  log_every_n_steps: 10
+  save_every_n_epochs: 1
+  resume_from: null
+  random_seed: 42
+
+evaluation:
+  model_path: outputs/models/best.pt
+  test_data: datasets/processed/combined_dataset
+  iou_threshold: 0.5
+  conf_threshold: 0.25
+
+enhancement:
+  default_method: clahe      # one of clahe, white_balance, dark_channel_prior, histogram_eq
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+
+logging:
+  level: INFO
+  format: "[%(asctime)s] %(levelname)s %(name)s: %(message)s"
+
+hardware:
+  device: cpu
+  num_workers: 4
+  pin_memory: false

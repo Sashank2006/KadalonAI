@@ -1,0 +1,37 @@
+# Data configuration for the KadalonAI underwater dataset.
+
+dataset:
+  name: combined_dataset
+  root: datasets/processed/combined_dataset
+  raw_root: datasets/raw
+  processed_root: datasets/processed
+  external_root: datasets/external
+
+splits:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  seed: 42
+
+classes:
+  names:
+    - non_threat   # class id 0
+    - threat       # class id 1
+  source_mapping:
+    naval: 1
+    mines: 1
+    brackish: 0
+
+image:
+  width: 640
+  height: 640
+  channels: 3
+  format: BGR
+
+loading:
+  extensions:
+    - .jpg
+    - .jpeg
+    - .png
+  num_workers: 4
+  prefetch_factor: 2
