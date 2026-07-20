@@ -1,0 +1,47 @@
+# docker-compose.yml - one-shot local dev/prod stack.
+# Usage:
+#   docker compose build         # build the kadalonai image
+#   docker compose up -d api     # start the API on :8000
+#   docker compose logs -f api    # tail logs
+#   docker compose down           # tear down
+
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kadalonai:latest
+    container_name: kadalonai-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      API_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      API_WORKERS: "1"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      MODEL_PATH: "${MODEL_PATH:-outputs/models/best.pt}"
+      MODEL_DEVICE: "${MODEL_DEVICE:-cpu}"
+      MODEL_CONFIDENCE_THRESHOLD: "${MODEL_CONFIDENCE_THRESHOLD:-0.5}"
+    volumes:
+      # Mount outputs so trained models and logs persist outside the container.
+      - ./outputs:/app/outputs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional: MLflow tracking server. Uncomment to use.
+  # mlflow:
+  #   image: ghcr.io/mlflow/mlflow:latest
+  #   container_name: kadalonai-mlflow
+  #   ports:
+  #     - "5000:5000"
+  #   command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db
+  #   volumes:
+  #     - ./mlruns:/mlflow/mlruns
+  #     - ./mlflow.db:/mlflow/mlflow.db

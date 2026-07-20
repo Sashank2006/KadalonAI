@@ -1,0 +1,60 @@
+# Files that should never end up inside a Docker build context.
+# Complements .dockerignore conventions.
+
+# Git internals
+.git/
+.gitattributes
+.gitignore
+
+# DVC
+.dvc/
+.dvcignore
+
+# CI / editor configs
+.github/
+.vscode/
+.idea/
+
+# Local environments
+.venv/
+venv/
+.env
+.env.local
+.python-version
+poetry.lock
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+
+# Tests / coverage
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Docs build outputs
+docs/_build/
+site/
+
+# Notebooks (large; built images don't need them)
+notebooks/
+
+# Data
+data/
+images/
+datasets/
+
+# Outputs
+outputs/
+
+# Caches and logs
+*.log
+.cache/
+.ipython/
+.matplotlib/
