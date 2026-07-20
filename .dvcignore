@@ -1,0 +1,26 @@
+# Ignore paths that should never be tracked by DVC.
+# This complements .gitignore — DVC will skip these when running `dvc add` or `dvc repro`.
+
+# Git internals
+.git/
+
+# Heavy files that should already be ignored
+*.pt
+*.pth
+*.onnx
+outputs/logs/
+
+# Local environment
+.env
+.venv/
+venv/
+
+# Notebooks (small enough for git)
+*.ipynb
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/

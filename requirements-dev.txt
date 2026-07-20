@@ -1,0 +1,25 @@
+# Development dependencies (not needed at runtime).
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# Linting / formatting
+ruff>=0.1.0
+black>=23.0.0
+isort>=5.12.0
+mypy>=1.5.0
+
+# Git hooks / notebook hygiene
+pre-commit>=3.4.0
+nbstripout>=0.6.0
+
+# Notebook execution / docs
+ipython>=8.0.0
+jupyter>=1.0.0
+papermill>=2.4.0
+sphinx>=7.0.0
+sphinx-rtd-theme>=1.3.0
+mkdocstrings[python]>=0.22.0

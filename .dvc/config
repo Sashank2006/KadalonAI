@@ -1,0 +1,28 @@
+# Data Version Control configuration. https://dvc.org/doc/user-guide
+# After running `dvc init`, this file is created automatically; this version
+# makes the default remote optional and configures the cache layout.
+
+[core]
+    autostage = true
+    analytics = false
+    no_scm = false
+
+['remote "origin"']
+    # The remote storage is intentionally not pinned here. Set it to your own
+    # S3/GCS/Azure/Drive bucket, e.g.:
+    #   dvc remote add origin s3://my-bucket/kadalonai
+    #   dvc remote modify origin region us-east-1
+    url = remote-placeholder
+
+['remote "local"']
+    # A local cache for development. Useful for trying DVC out without a cloud bucket.
+    url = /tmp/dvc-cache
+
+[cache]
+    type = reflink,hardlink,symlink,copy
+    protected = true
+    slow_link_warning = true
+
+[experiments]
+    # Auto-save experiment runs to the local SQLite store.
+    autocapture = true

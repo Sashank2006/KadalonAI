@@ -1,0 +1,36 @@
+# Auto-normalize line endings and lock down large file handling.
+# See https://git-scm.com/docs/gitattributes for syntax.
+# Normalize text files; keep shell scripts with LF so they work on both Windows and Linux.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Binary file patterns that must not be touched
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.7z binary
+*.onnx binary
+*.pkl binary
+*.pickle binary
+# Git LFS: large model and data files. The .gitignore already excludes
+# outputs/models/*.pt, so this mainly protects any future *.pt added at the
+# repo root (e.g. pretrained weights checked in intentionally).
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.h5 filter=lfs diff=lfs merge=lfs -text
+*.hdf5 filter=lfs diff=lfs merge=lfs -text
+# Jupyter notebook cell outputs: strip on commit (configured in .pre-commit-config.yaml).
+*.ipynb filter=nbstripout
