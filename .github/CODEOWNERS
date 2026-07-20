@@ -1,0 +1,15 @@
+# CODEOWNERS — auto-assigns reviewers for changes under each path.
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default: require review from the repo owner on every PR.
+* @Sashank2006
+
+# Larger changes need deeper review.
+src/ @Sashank2006
+src/models/ @Sashank2006
+src/api/ @Sashank2006
+tests/ @Sashank2006
+configs/ @Sashank2006
+Dockerfile @Sashank2006
+docker-compose.yml @Sashank2006
+.github/ @Sashank2006

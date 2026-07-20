@@ -32,28 +32,40 @@ KadalonAI investigates the impact of image enhancement techniques on underwater 
 
 ```
 KadalonAI/
-├── src/                 → Production code (models, enhancement, utilities)
-│   ├── data/            → Dataset loaders, preprocessing, augmentation, class unification
-│   ├── models/          → YOLOv8 trainer, inference engine, evaluation
-│   ├── enhancement/     → CLAHE, White Balance, Dark Channel Prior, Histogram Eq
-│   └── utils/           → Config loader, logger, visualization helpers
-├── notebooks/           → Jupyter notebooks (analysis + experimentation)
-│   ├── 01_exploratory_data_analysis.ipynb
-│   ├── 02_enhancement_comparison.ipynb
-│   ├── 03_model_training.ipynb
-│   ├── 04_model_evaluation.ipynb
-│   └── 05_results_analysis.ipynb
-├── configs/             → YAML configuration files (data, model, training)
-├── outputs/             → Model weights, results, logs
-│   ├── models/          → Trained checkpoints
-│   ├── results/         → Result images and metrics
-│   └── logs/            → Training and evaluation logs
-├── tests/               → Unit tests for all modules
-├── docs/                → Documentation and API reference
-├── scripts/             → Executable training / evaluation / inference scripts
-├── images/              → Sample underwater test images (1.png … 5.png)
-└── .github/workflows/   → CI pipeline (lint + pytest)
+├── src/                          → Production code
+│   ├── data/                     → Loaders, preprocessing, augmentation, class unification
+│   ├── models/                   → YOLOv8 trainer, inference engine, evaluation
+│   ├── enhancement/              → CLAHE, White Balance, Dark Channel Prior, Histogram Eq
+│   ├── utils/                    → Config loader, logger, visualization, pydantic schemas
+│   ├── pipelines/                → Composable training / inference / enhancement-impact pipelines
+│   └── api/                      → FastAPI inference server
+├── notebooks/                    → 5 numbered starter notebooks + 2 historical day-* notebooks
+├── configs/                      → data_config.yaml, model_config.yaml, training_config.yaml
+├── outputs/                      → models/, results/, logs/
+├── tests/                        → Unit tests (enhancement, models, inference, pipelines, api)
+├── docs/                         → Installation, usage, architecture, API reference
+├── scripts/                      → train / evaluate / infer / serve / unify_classes / benchmark
+│                                  → export_onnx / reproduce / setup_environment
+├── data/                         → DVC-tracked raw / processed / external (see data/README.md)
+├── images/                       → 5 sample underwater test images
+├── .github/
+│   ├── workflows/                → ci, release-drafter, dependabot-auto-merge
+│   ├── ISSUE_TEMPLATE/           → bug, feature, question
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── CODEOWNERS
+│   ├── dependabot.yml
+│   └── release-drafter.yml
+├── Dockerfile + docker-compose.yml → Reproducible container
+├── Makefile                      → make setup / test / train / serve / docker-build / dvc-init
+├── pyproject.toml                → Modern packaging + tool configs (pytest, ruff, black, mypy)
+├── pre-commit, editorconfig, gitattributes
+├── MODEL_CARD.md                 → Model card (Model Cards paper format)
+├── CONTRIBUTING.md, CHANGELOG.md, CODE_OF_CONDUCT.md, SECURITY.md, CITATION.cff
+├── LICENSE (MIT)
+└── README.md
 ```
+
+**Entry points:** `scripts/train.py`, `scripts/evaluate.py`, `scripts/infer.py`, `scripts/serve.py`, `scripts/unify_classes.py`, `scripts/reproduce.py`, `scripts/export_onnx.py`, `scripts/benchmark.py`.
 
 > **Note on existing content:** The pre-existing notebooks (`day15_object_detection.ipynb`, `day9_histogram.ipynb`) and the `yolov8s.pt` pretrained weights remain in `notebooks/`. They are historical artifacts; the five numbered `01_*.ipynb`–`05_*.ipynb` files are the new canonical entry points. Result PNGs from earlier analysis live under `outputs/results/`.
 
@@ -82,10 +94,26 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-For a one-shot setup on Unix-like shells:
+For a one-shot setup on Unix-like shells, use the Makefile:
 
 ```bash
-bash scripts/setup_environment.sh
+make setup          # creates venv, installs runtime + dev deps, configures pre-commit
+make test           # runs the full test suite
+make help           # lists every available target
+```
+
+For an end-to-end reproduction of every result in this README:
+
+```bash
+make reproduce      # runs scripts/reproduce.py (train -> evaluate -> enhancement impact -> notebooks)
+```
+
+For a reproducible Docker deployment:
+
+```bash
+make docker-build
+docker compose up api
+curl -X POST -F "image=@images/2.png" -F "method=clahe" http://localhost:8000/enhance --output out.png
 ```
 
 ## 📚 Usage

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the following metadata."
+title: "KadalonAI: Underwater Threat Detection Using Image Enhancement & Deep Learning"
+type: software
+date-released: 2025-01-01
+version: "1.2.0"
+license: MIT
+authors:
+  - family-names: "Sashank"
+    given-names: ""
+    email: sa.sashank@gmail.com
+    orcid: ""
+repository-code: "https://github.com/Sashank2006/KadalonAI"
+url: "https://github.com/Sashank2006/KadalonAI"
+keywords:
+  - underwater
+  - object-detection
+  - yolov8
+  - image-enhancement
+  - clahe
+  - dark-channel-prior
+  - threat-detection
+  - computer-vision
+  - deep-learning
+abstract: >-
+  KadalonAI investigates the impact of classical image enhancement
+  techniques (CLAHE, White Balance, Dark Channel Prior, Histogram
+  Equalization) on YOLOv8 object detection in degraded underwater
+  imagery. The headline finding is that enhancement improves human
+  perception but decreases YOLOv8 detection confidence on average,
+  highlighting a domain-distribution mismatch.
+preferred-citation:
+  type: software
+  title: "KadalonAI: Underwater Threat Detection Using Image Enhancement & Deep Learning"
+  authors:
+    - family-names: "Sashank"
+  year: 2025
+  url: "https://github.com/Sashank2006/KadalonAI"
